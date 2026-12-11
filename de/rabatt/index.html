@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rabatt-Rechner: Wie viel mehr müssen Sie verkaufen? (kostenlos)</title>
+<meta name="description" content="Kostenloser Rabattrechner: Einkaufspreis, Verkaufspreis und Rabatt % eingeben und sehen, um wie viel Prozent der Absatz steigen muss, damit der Gewinn gleich bleibt. Mit Tabelle nach Marge.">
+<link rel="canonical" href="https://ricco020.github.io/break-even-price-calculator/de/rabatt/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/break-even-price-calculator/discount/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/break-even-price-calculator/de/rabatt/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14181f;--paper:#f4efe4;--line:#d6cdb8;--acc:#d2491b;--ok:#2f6b3a;--bad:#a3271b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) repeating-linear-gradient(0deg,transparent 0 27px,#e8e0cf 27px 28px);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+h1{font:800 clamp(30px,6vw,52px)/1.05 Fraunces,serif;margin:10px 0 8px;letter-spacing:-.02em}
+h1 em{color:var(--acc);font-style:normal}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lede{max-width:640px}
+.card{background:#fffdf7;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:20px;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+label{display:block;font:600 13px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+input{width:100%;margin-top:4px;padding:9px 10px;font:600 18px "IBM Plex Mono",monospace;border:2px solid var(--ink);background:#fff;border-radius:0}
+input:focus{outline:3px solid var(--acc)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:18px}
+.o{border-top:3px solid var(--ink);padding-top:6px}
+.o b{display:block;font:600 26px "IBM Plex Mono",monospace}
+.o span{font:13px "IBM Plex Mono",monospace;text-transform:uppercase}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font:15px "IBM Plex Mono",monospace}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.app{border:2px dashed var(--acc);padding:16px;margin-top:30px;background:#fff8ef}
+.app a{color:var(--acc);font-weight:600}
+small{color:#555}
+</style>
+</head>
+<body><main class="wrap">
+<p style="font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.08em">KOSTENLOS · LÄUFT IM BROWSER · NICHTS WIRD GESENDET</p>
+<h1>20 % Rabatt, <em>doppelt so viel verkaufen</em>?</h1>
+<p class="lede">Ein Rabatt nimmt den Nachlass vollständig aus Ihrem Gewinn, nicht aus dem Umsatz. Bei 40 % Marge halbieren 20 % Rabatt den Gewinn pro Stück: Sie müssen doppelt so viele Stück verkaufen, nur um gleich viel zu verdienen. Geben Sie Ihre Zahlen ein.</p>
+<section class="card" aria-label="calc">
+<div class="grid">
+<label>Einkaufspreis pro Stück<input id="cost" type="number" step="0.01" value="12"></label>
+<label>Verkaufspreis vor Rabatt<input id="price" type="number" step="0.01" value="20"></label>
+<label>Rabatt %<input id="disc" type="number" step="0.5" value="20"></label>
+<label>Stück ohne Rabatt (z. B. pro Monat)<input id="units" type="number" step="1" value="100"></label>
+</div>
+<div class="out">
+<div class="o"><span>Preis nach Rabatt</span><b id="np">-</b></div>
+<div class="o"><span>Marge vorher</span><b id="m0">-</b></div>
+<div class="o"><span>Marge nachher</span><b id="m1">-</b></div>
+<div class="o"><span>Gewinn pro Stück vorher</span><b id="g0">-</b></div>
+<div class="o"><span>Gewinn pro Stück nachher</span><b id="g1">-</b></div>
+<div class="o"><span>Nötiger Mehrabsatz</span><b id="inc">-</b></div>
+<div class="o"><span>Nötige Stückzahl</span><b id="need">-</b></div>
+</div>
+<p id="warn" class="neg" style="font-weight:600"></p>
+</section>
+<h2>Beispiel</h2>
+<p>Einkauf 12 €, Preis 20 €, 100 Stück im Monat: 8 € Gewinn pro Stück, 800 € im Monat. Mit 20 % Rabatt kostet das Stück 16 €, der Gewinn fällt auf 4 €. Für dieselben 800 € brauchen Sie 200 Stück, also +100 % Absatz. Die Marge fällt von 40 % auf 25 %.</p>
+<h2>Die Formel</h2>
+<ul><li>Gewinn pro Stück vorher <code>g0 = Preis - Einkauf</code>, nachher <code>g1 = Preis × (1 - Rabatt) - Einkauf</code></li><li>Nötiger Mehrabsatz = <code>(g0 / g1 - 1) × 100 %</code></li><li>Nötige Stückzahl = <code>Stück × g0 / g1</code>. Ist <code>g1 ≤ 0</code>, gibt es keine Stückzahl, die den Gewinn hält.</li></ul>
+<h2>Tabelle: nötiger Mehrabsatz nach Marge und Rabatt</h2>
+<table><tr><th>Marge vor Rabatt</th><th>-5 %</th><th>-10 %</th><th>-15 %</th><th>-20 %</th><th>-25 %</th><th>-30 %</th></tr><tr><td>20 %</td><td>+33 %</td><td>+100 %</td><td>+300 %</td><td>∞</td><td>∞</td><td>∞</td></tr><tr><td>30 %</td><td>+20 %</td><td>+50 %</td><td>+100 %</td><td>+200 %</td><td>+500 %</td><td>∞</td></tr><tr><td>40 %</td><td>+14 %</td><td>+33 %</td><td>+60 %</td><td>+100 %</td><td>+167 %</td><td>+300 %</td></tr><tr><td>50 %</td><td>+11 %</td><td>+25 %</td><td>+43 %</td><td>+67 %</td><td>+100 %</td><td>+150 %</td></tr><tr><td>60 %</td><td>+9 %</td><td>+20 %</td><td>+33 %</td><td>+50 %</td><td>+71 %</td><td>+100 %</td></tr></table>
+<p><small>Marge = Gewinn geteilt durch den Verkaufspreis vor Rabatt. ∞ = der Rabatt ist so groß wie die Marge oder größer, jedes Stück bringt dann nichts oder Verlust.</small></p>
+<div class="app"><strong>Für Ihr ganzes Sortiment?</strong> Die Android-App <a href="https://play.google.com/store/apps/details?id=com.play3rs.margincalc&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Drabatt-de&amp;hl=de">Margenrechner &amp; Aufschlag</a> enthält denselben Rabattrechner offline, dazu Preisrechner (zwei Werte aus Einkauf, Preis, Marge, Aufschlag), Break-Even nach Marktplatzgebühren, gespeicherte Produkte und CSV-Export. Die App zeigt Werbung, Pro ist optional.</div>
+<p>Auch: <a href="../">Break-Even-Preis nach Marktplatzgebühren</a>.</p>
+<p><small>Kostenloses Tool von Play3rs. Keine Cookies, kein Tracking, alle Berechnungen bleiben auf Ihrem Gerät.</small></p>
+</main>
+<script>
+const D=",",NEVER='Kein Mehrabsatz gleicht das aus: Nach dem Rabatt verlieren Sie an jedem Stück.';
+const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value)||0;
+const f=(x,d=2)=>isFinite(x)?x.toFixed(d).replace(".",D):"-";
+function calc(){
+ const c=n("cost"),p=n("price"),d=n("disc"),u=n("units");
+ const np=p*(1-d/100),b=p-c,a=np-c;
+ $("np").textContent=f(np);
+ $("m0").textContent=p?f(b/p*100,1)+" %":"-";
+ $("m1").textContent=np?f(a/np*100,1)+" %":"-";
+ $("g0").textContent=f(b);$("g1").textContent=f(a);$("g1").className=a<0?"neg":"";
+ let inc=null,need=null;
+ if(a>0&&b>0){inc=(b/a-1)*100;need=u*b/a;}else if(a>0&&b<=0){inc=0;need=u;}
+ $("inc").textContent=inc===null?"∞":"+"+f(inc,1)+" %";
+ $("need").textContent=need===null?"∞":f(Math.ceil(need-1e-9),0);
+ $("warn").textContent=(a<=0&&p>0)?NEVER:"";
+}
+document.querySelectorAll("input").forEach(i=>i.addEventListener("input",calc));calc();
+</script>
+</body></html>
