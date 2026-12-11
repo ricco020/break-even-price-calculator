@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break-Even-Preis nach Marktplatzgebühren berechnen (kostenlos, ohne Anmeldung)</title>
+<meta name="description" content="Kostenloser Rechner: Einkaufspreis, Versand, Provision %, Zahlungsgebühr % und Fixgebühr pro Bestellung eingeben und den Break-Even-Preis, den Preis für die gewünschte Nettomarge und Marge vs. Aufschlag erhalten.">
+<link rel="canonical" href="https://ricco020.github.io/break-even-price-calculator/de/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/break-even-price-calculator/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/break-even-price-calculator/de/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14181f;--paper:#f4efe4;--line:#d6cdb8;--acc:#d2491b;--ok:#2f6b3a;--bad:#a3271b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) repeating-linear-gradient(0deg,transparent 0 27px,#e8e0cf 27px 28px);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+h1{font:800 clamp(30px,6vw,52px)/1.05 Fraunces,serif;margin:10px 0 8px;letter-spacing:-.02em}
+h1 em{color:var(--acc);font-style:normal}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lede{max-width:640px}
+.card{background:#fffdf7;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:20px;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+label{display:block;font:600 13px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+input{width:100%;margin-top:4px;padding:9px 10px;font:600 18px "IBM Plex Mono",monospace;border:2px solid var(--ink);background:#fff;border-radius:0}
+input:focus{outline:3px solid var(--acc)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:18px}
+.o{border-top:3px solid var(--ink);padding-top:6px}
+.o b{display:block;font:600 26px "IBM Plex Mono",monospace}
+.o span{font:13px "IBM Plex Mono",monospace;text-transform:uppercase}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font:15px "IBM Plex Mono",monospace}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.app{border:2px dashed var(--acc);padding:16px;margin-top:30px;background:#fff8ef}
+.app a{color:var(--acc);font-weight:600}
+small{color:#555}
+</style>
+</head>
+<body><main class="wrap">
+<p style="font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.08em">KOSTENLOS · LÄUFT IM BROWSER · NICHTS WIRD GESENDET</p>
+<h1>Ab welchem Preis lohnt sich der Verkauf <em>nach Gebühren</em>?</h1>
+<p class="lede">Marktplätze und Zahlungsanbieter berechnen ihre Gebühren in Prozent vom Verkaufspreis, nicht vom Einkaufspreis. Deshalb endet „Einkauf + 20 %“ oft mit Verlust. Geben Sie Ihre Zahlen ein: Der Rechner zeigt den niedrigsten Preis ohne Verlust und den Preis für Ihre gewünschte Nettomarge.</p>
+
+<section class="card" aria-label="Rechner">
+<div class="grid">
+<label>Einkaufspreis<input id="cost" type="number" step="0.01" value="12"></label>
+<label>Versandkosten (Ihre)<input id="ship" type="number" step="0.01" value="4"></label>
+<label>Provision % vom Preis<input id="com" type="number" step="0.1" value="15"></label>
+<label>Zahlungsgebühr % vom Preis<input id="pay" type="number" step="0.1" value="3"></label>
+<label>Fixgebühr pro Bestellung<input id="fix" type="number" step="0.01" value="0.30"></label>
+<label>Ziel-Nettomarge %<input id="tm" type="number" step="0.5" value="25"></label>
+<label>Ihr Verkaufspreis (optional)<input id="price" type="number" step="0.01" placeholder="z. B. 29,99"></label>
+</div>
+<div class="out">
+<div class="o"><span>Break-Even-Preis</span><b id="be">-</b></div>
+<div class="o"><span>Preis für Zielmarge</span><b id="tp">-</b></div>
+<div class="o"><span>Nettogewinn bei Ihrem Preis</span><b id="np">-</b></div>
+<div class="o"><span>Nettomarge bei Ihrem Preis</span><b id="nm">-</b></div>
+<div class="o"><span>Gebühren bei Ihrem Preis</span><b id="fe">-</b></div>
+<div class="o"><span>Aufschlag auf Einkauf</span><b id="mk">-</b></div>
+</div>
+<p id="warn" class="neg" style="font-weight:600"></p>
+<small>Nutzen Sie die aktuellen Gebührensätze Ihrer Plattform: Sie unterscheiden sich je nach Kategorie und Land. Steuern sind nicht enthalten.</small>
+</section>
+
+<h2>Die Formel</h2>
+<p>Mit Fixkosten <code>F = Einkauf + Versand + Fixgebühr</code> und prozentualen Gebühren <code>p = Provision % + Zahlungsgebühr %</code>:</p>
+<ul>
+<li>Break-Even-Preis = <code>F / (1 - p)</code></li>
+<li>Preis für eine Nettomarge <code>m</code> = <code>F / (1 - p - m)</code>. Erreicht <code>p + m</code> 100 %, gibt es keinen passenden Preis.</li>
+</ul>
+
+<h2>Marge ist nicht Aufschlag</h2>
+<p>Die Marge ist der Gewinn geteilt durch den <strong>Verkaufspreis</strong>. Der Aufschlag ist der Gewinn geteilt durch den <strong>Einkaufspreis</strong>. 50 % Aufschlag sind nur 33,3 % Marge.</p>
+<table><tr><th>Aufschlag</th><th>Entspricht Marge</th></tr>
+<tr><td>25 %</td><td>20,0 %</td></tr><tr><td>50 %</td><td>33,3 %</td></tr><tr><td>100 %</td><td>50,0 %</td></tr><tr><td>150 %</td><td>60,0 %</td></tr><tr><td>200 %</td><td>66,7 %</td></tr></table>
+
+<div class="app">
+<strong>Für ein ganzes Sortiment?</strong> The Android app <a href="https://play.google.com/store/apps/details?id=com.play3rs.margincalc&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dbreak-even-de&amp;hl=de">Margin &amp; Markup Calculator</a> rechnet dieselben Gebühren offline, dazu: Preisrechner (zwei Werte aus Einkauf, Preis, Marge, Aufschlag eingeben), Wirkung einer Rabattaktion auf den Gewinn, gespeicherte Produkte im Vergleich und CSV-Export. Die App zeigt Werbung, Pro ist optional.
+</div>
+<p><small>Kostenloses Tool von Play3rs. Keine Cookies, kein Tracking, alle Berechnungen bleiben auf Ihrem Gerät.</small></p>
+</main>
+<script>
+const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value)||0,f=x=>isFinite(x)?x.toFixed(2):"-";
+function calc(){
+ const F=n("cost")+n("ship")+n("fix"),p=(n("com")+n("pay"))/100,m=n("tm")/100;
+ $("be").textContent=p<1?f(F/(1-p)):"keiner";
+ $("tp").textContent=(p+m)<1?f(F/(1-p-m)):"unmöglich";
+ const P=parseFloat($("price").value);let w="";
+ if(P>0){const fees=P*p+n("fix"),np=P-fees-n("cost")-n("ship");
+  $("np").textContent=f(np);$("np").className=np<0?"neg":"pos";
+  $("nm").textContent=(np/P*100).toFixed(1)+"%";$("fe").textContent=f(fees);
+  $("mk").textContent=(n("cost")>0?((P-n("cost"))/n("cost")*100).toFixed(1)+"%":"-");
+  if(np<0)w="Bei diesem Preis verliert jeder Verkauf "+f(-np)+".";
+ }else{["np","nm","fe","mk"].forEach(i=>{$(i).textContent="-";$(i).className=""});}
+ $("warn").textContent=w;
+}
+document.querySelectorAll("input").forEach(i=>i.addEventListener("input",calc));calc();
+</script>
+</body></html>
