@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marge und Aufschlag umrechnen: Rechner mit MwSt (kostenlos)</title>
+<meta name="description" content="Kostenloser Rechner für Handelsspanne und Aufschlag: Einkaufspreis und Marge, Aufschlag oder Verkaufspreis eingeben, die anderen Werte und den Bruttopreis mit MwSt erhalten. Mit Umrechnungstabellen.">
+<link rel="canonical" href="https://ricco020.github.io/break-even-price-calculator/de/marge-aufschlag/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/break-even-price-calculator/margin-markup/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/break-even-price-calculator/de/marge-aufschlag/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14181f;--paper:#f4efe4;--line:#d6cdb8;--acc:#d2491b;--ok:#2f6b3a;--bad:#a3271b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) repeating-linear-gradient(0deg,transparent 0 27px,#e8e0cf 27px 28px);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+h1{font:800 clamp(30px,6vw,52px)/1.05 Fraunces,serif;margin:10px 0 8px;letter-spacing:-.02em}
+h1 em{color:var(--acc);font-style:normal}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lede{max-width:640px}
+.card{background:#fffdf7;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:20px;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+label{display:block;font:600 13px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+input{width:100%;margin-top:4px;padding:9px 10px;font:600 18px "IBM Plex Mono",monospace;border:2px solid var(--ink);background:#fff;border-radius:0}
+input:focus{outline:3px solid var(--acc)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:18px}
+.o{border-top:3px solid var(--ink);padding-top:6px}
+.o b{display:block;font:600 26px "IBM Plex Mono",monospace}
+.o span{font:13px "IBM Plex Mono",monospace;text-transform:uppercase}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font:15px "IBM Plex Mono",monospace}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.app{border:2px dashed var(--acc);padding:16px;margin-top:30px;background:#fff8ef}
+.app a{color:var(--acc);font-weight:600}
+small{color:#555}
+</style>
+<style>select{width:100%;margin-top:4px;padding:9px 10px;font:600 16px "IBM Plex Mono",monospace;border:2px solid var(--ink);background:#fff;border-radius:0}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}</style>
+</head>
+<body><main class="wrap">
+<p style="font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.08em">KOSTENLOS · LÄUFT IM BROWSER · NICHTS WIRD GESENDET</p>
+<h1>40 % Aufschlag sind <em>keine</em> 40 % Marge</h1>
+<p class="lede">Der Aufschlag bezieht den Gewinn auf den Einkaufspreis, die Marge (Handelsspanne) auf den Verkaufspreis. Wer beides verwechselt, kalkuliert jeden Artikel zu billig. Geben Sie Ihren Einkaufspreis und den einen Wert ein, den Sie kennen.</p>
+<section class="card" aria-label="Rechner">
+<div class="grid">
+<label>Einkaufspreis (netto)<input id="cost" type="number" step="0.01" value="60"></label>
+<label>Ich kenne<select id="mode"><option value="margin">Marge %</option><option value="markup" selected>Aufschlag %</option><option value="price">Verkaufspreis (netto)</option></select></label>
+<label>Wert<input id="val" type="number" step="0.1" value="40"></label>
+<label>MwSt %<input id="tax" type="number" step="0.1" value="19"></label>
+</div>
+<div class="out">
+<div class="o"><span>Preis netto</span><b id="p">-</b></div>
+<div class="o"><span>Preis brutto</span><b id="pt">-</b></div>
+<div class="o"><span>Gewinn pro Stück</span><b id="g">-</b></div>
+<div class="o"><span>Marge</span><b id="m">-</b></div>
+<div class="o"><span>Aufschlag</span><b id="k">-</b></div>
+</div>
+<p id="warn" class="neg" style="font-weight:600"></p>
+</section>
+<h2>Beispiel</h2>
+<p>Ein Artikel kostet 60 im Einkauf. Sie wollen 40 % Marge, schlagen also 40 % auf und verkaufen für 84. Die echte Marge liegt bei nur 28,6 %: 24 Gewinn statt 40. Der Preis für echte 40 % Marge ist 60 / (1 - 0,40) = 100. Bei 1.000 Stück fehlen 16.000 Gewinn.</p>
+<h2>Die Formeln</h2>
+<ul><li>Marge = <code>(Preis - Einkauf) / Preis</code>, Aufschlag = <code>(Preis - Einkauf) / Einkauf</code></li><li>Preis für eine Marge: <code>Einkauf / (1 - Marge)</code>. Ab 100 % Marge gibt es keinen endlichen Preis.</li><li>Preis für einen Aufschlag: <code>Einkauf × (1 + Aufschlag)</code></li><li>Aufschlag in Marge: <code>Aufschlag / (1 + Aufschlag)</code>, Marge in Aufschlag: <code>Marge / (1 - Marge)</code></li><li>Die MwSt kommt obendrauf: <code>Netto × (1 + MwSt)</code>. Marge und Aufschlag werden immer netto gerechnet.</li></ul>
+<h2>Umrechnungstabellen</h2>
+<div class="two">
+<table><tr><th>Aufschlag</th><th>= Marge</th></tr><tr><td>10 %</td><td>9,1 %</td></tr><tr><td>20 %</td><td>16,7 %</td></tr><tr><td>25 %</td><td>20,0 %</td></tr><tr><td>30 %</td><td>23,1 %</td></tr><tr><td>40 %</td><td>28,6 %</td></tr><tr><td>50 %</td><td>33,3 %</td></tr><tr><td>60 %</td><td>37,5 %</td></tr><tr><td>75 %</td><td>42,9 %</td></tr><tr><td>100 %</td><td>50,0 %</td></tr><tr><td>150 %</td><td>60,0 %</td></tr><tr><td>200 %</td><td>66,7 %</td></tr><tr><td>300 %</td><td>75,0 %</td></tr></table>
+<table><tr><th>Marge</th><th>= Aufschlag</th></tr><tr><td>10 %</td><td>11,1 %</td></tr><tr><td>15 %</td><td>17,6 %</td></tr><tr><td>20 %</td><td>25,0 %</td></tr><tr><td>25 %</td><td>33,3 %</td></tr><tr><td>30 %</td><td>42,9 %</td></tr><tr><td>40 %</td><td>66,7 %</td></tr><tr><td>50 %</td><td>100,0 %</td></tr><tr><td>60 %</td><td>150,0 %</td></tr><tr><td>70 %</td><td>233,3 %</td></tr><tr><td>80 %</td><td>400,0 %</td></tr><tr><td>90 %</td><td>900,0 %</td></tr></table>
+</div>
+<div class="app"><strong>Ein ganzes Sortiment kalkulieren?</strong> Die Android-App <a href="https://play.google.com/store/apps/details?id=com.play3rs.margincalc&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dmarge-aufschlag-de&amp;hl=de">Margin &amp; Markup Calculator</a> löst offline zwei beliebige Werte aus Einkauf, Preis, Marge und Aufschlag, rechnet Marktplatzgebühren und Break-even, Rabattwirkung, speichert Produkte und exportiert CSV. Die App zeigt Werbung, Pro ist optional.</div>
+<p>Auch: <a href="../">Break-Even-Preis nach Marktplatzgebühren</a> · <a href="../rabatt/">Rabatt-Rechner</a> · <a href="../../margin-markup/">English</a>.</p>
+<p><small>Kostenloses Tool von Play3rs. Keine Cookies, kein Tracking, alle Berechnungen bleiben auf Ihrem Gerät.</small></p>
+</main>
+<script>
+// Port of lib/logic/margin_math.dart (MarginMath)
+const MM={
+ marginPct:(c,p)=>p===0?0:(p-c)/p*100,
+ markupPct:(c,p)=>c===0?0:(p-c)/c*100,
+ priceFromMargin:(c,m)=>m>=100?null:c/(1-m/100),
+ priceFromMarkup:(c,k)=>c*(1+k/100),
+ marginFromMarkup:k=>k<=-100?0:k/(100+k)*100,
+ markupFromMargin:m=>m>=100?null:m/(100-m)*100,
+ withTax:(n,t)=>n*(1+t/100),
+ withoutTax:(g,t)=>t<=-100?g:g/(1+t/100)};
+const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value)||0;
+const f=(x,d=2)=>(x!==null&&isFinite(x))?x.toFixed(d).replace(".",","):"-";
+function calc(){
+ const c=n("cost"),v=n("val"),t=n("tax"),mode=$("mode").value;let p=null;
+ if(mode==="margin")p=MM.priceFromMargin(c,v);else if(mode==="markup")p=MM.priceFromMarkup(c,v);else p=v;
+ $("warn").textContent=(p===null)?"Ab 100 % Marge gibt es keinen endlichen Preis: Die Marge ist ein Anteil am Preis und kann nie den ganzen Preis erreichen.":(p<c?"Preis unter Einkauf: Jedes Stück bringt Verlust.":"");
+ if(p===null){["p","pt","g","m","k"].forEach(i=>$(i).textContent="-");return;}
+ $("p").textContent=f(p);$("pt").textContent=f(MM.withTax(p,t));$("g").textContent=f(p-c);$("g").className=p<c?"neg":"";
+ $("m").textContent=f(MM.marginPct(c,p),1)+" %";$("k").textContent=c?f(MM.markupPct(c,p),1)+" %":"-";
+}
+document.querySelectorAll("input,select").forEach(i=>i.addEventListener("input",calc));calc();
+</script>
+</body></html>
