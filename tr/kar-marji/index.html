@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kâr marjı ve kâr oranı hesaplama: KDV dahil ücretsiz</title>
+<meta name="description" content="Ücretsiz kâr marjı ve kâr oranı (markup) hesaplayıcı: alış fiyatını ve marjı, kâr oranını, çarpanı veya satış fiyatını girin, gerisini ve KDV dahil fiyatı görün. Dönüşüm tablolarıyla.">
+<link rel="canonical" href="https://ricco020.github.io/break-even-price-calculator/tr/kar-marji/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/break-even-price-calculator/margin-markup/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/break-even-price-calculator/de/marge-aufschlag/">
+<link rel="alternate" hreflang="pt-BR" href="https://ricco020.github.io/break-even-price-calculator/pt/margem-markup/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/break-even-price-calculator/es/margen-markup/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/break-even-price-calculator/fr/marge-coefficient/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/break-even-price-calculator/it/margine-ricarico/">
+<link rel="alternate" hreflang="nl" href="https://ricco020.github.io/break-even-price-calculator/nl/marge-opslag/">
+<link rel="alternate" hreflang="pl" href="https://ricco020.github.io/break-even-price-calculator/pl/marza-narzut/">
+<link rel="alternate" hreflang="tr" href="https://ricco020.github.io/break-even-price-calculator/tr/kar-marji/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14181f;--paper:#f4efe4;--line:#d6cdb8;--acc:#d2491b;--ok:#2f6b3a;--bad:#a3271b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) repeating-linear-gradient(0deg,transparent 0 27px,#e8e0cf 27px 28px);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+h1{font:800 clamp(30px,6vw,52px)/1.05 Fraunces,serif;margin:10px 0 8px;letter-spacing:-.02em}
+h1 em{color:var(--acc);font-style:normal}
+h2{font:600 24px/1.2 Fraunces,serif;margin:36px 0 10px}
+.lede{max-width:640px}
+.card{background:#fffdf7;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:20px;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+label{display:block;font:600 13px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+input{width:100%;margin-top:4px;padding:9px 10px;font:600 18px "IBM Plex Mono",monospace;border:2px solid var(--ink);background:#fff;border-radius:0}
+input:focus{outline:3px solid var(--acc)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:18px}
+.o{border-top:3px solid var(--ink);padding-top:6px}
+.o b{display:block;font:600 26px "IBM Plex Mono",monospace}
+.o span{font:13px "IBM Plex Mono",monospace;text-transform:uppercase}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font:15px "IBM Plex Mono",monospace}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.app{border:2px dashed var(--acc);padding:16px;margin-top:30px;background:#fff8ef}
+.app a{color:var(--acc);font-weight:600}
+small{color:#555}
+</style>
+<style>select{width:100%;margin-top:4px;padding:9px 10px;font:600 16px "IBM Plex Mono",monospace;border:2px solid var(--ink);background:#fff;border-radius:0}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}</style>
+</head>
+<body><main class="wrap">
+<p style="font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.08em">ÜCRETSİZ · TARAYICIDA ÇALIŞIR · HİÇBİR VERİ GÖNDERİLMEZ</p>
+<h1>%40 kâr oranı %40 kâr marjı <em>değildir</em></h1>
+<p class="lede">Kâr oranı (markup) kârı alış fiyatına, kâr marjı ise satış fiyatına böler. İkisini karıştıran her ürünü olduğundan ucuza fiyatlar. Alış fiyatını ve bildiğiniz tek değeri girin.</p>
+<section class="card" aria-label="Hesaplayıcı">
+<div class="grid">
+<label>Alış fiyatı (KDV hariç)<input id="cost" type="number" step="0.01" value="60"></label>
+<label>Bildiğim<select id="mode"><option value="margin">Kâr marjı %</option><option value="markup" selected>Kâr oranı %</option><option value="coef">Çarpan</option><option value="price">Satış fiyatı (KDV hariç)</option></select></label>
+<label>Değer<input id="val" type="number" step="0.01" value="40"></label>
+<label>KDV %<input id="tax" type="number" step="0.1" value="20"></label>
+</div>
+<div class="out">
+<div class="o"><span>KDV hariç fiyat</span><b id="p">-</b></div>
+<div class="o"><span>KDV dahil fiyat</span><b id="pt">-</b></div>
+<div class="o"><span>Adet başına kâr</span><b id="g">-</b></div>
+<div class="o"><span>Kâr marjı</span><b id="m">-</b></div>
+<div class="o"><span>Kâr oranı</span><b id="k">-</b></div>
+<div class="o"><span>Çarpan hariç / dahil</span><b id="c">-</b></div>
+</div>
+<p id="warn" class="neg" style="font-weight:600"></p>
+</section>
+<h2>Örnek</h2>
+<p>Bir ürünün alış fiyatı KDV hariç 60 ₺. %40 marj istiyorsunuz, %40 kâr oranı ekliyorsunuz (çarpan 1,40) ve 84 ₺'ye satıyorsunuz. Gerçek marj yalnızca %28,6: 40 ₺ yerine 24 ₺ kâr. Gerçek %40 marj için fiyat 60 / (1 - 0,40) = 100 ₺ (KDV hariç), yani çarpan 1,667 (%20 KDV dahil fiyatta 2,000). 1.000 adette 16.000 ₺ kâr kaçırırsınız.</p>
+<h2>Formüller</h2>
+<ul><li>Kâr marjı = <code>(Fiyat - Alış) / Fiyat</code>, kâr oranı = <code>(Fiyat - Alış) / Alış</code></li><li>Çarpan = <code>Fiyat / Alış</code> = <code>1 + Kâr oranı</code></li><li>İstenen marj için fiyat: <code>Alış / (1 - Marj)</code>. %100 ve üzeri marj için sonlu bir fiyat yoktur.</li><li>Kâr oranından marja: <code>Oran / (1 + Oran)</code>, marjdan kâr oranına: <code>Marj / (1 - Marj)</code></li><li>KDV en sonda eklenir: <code>Fiyat × (1 + KDV)</code>. Marj ve kâr oranı her zaman KDV hariç hesaplanır.</li></ul>
+<h2>Dönüşüm tabloları</h2>
+<div class="two">
+<table><tr><th>Kâr oranı</th><th>= Marj</th><th>Çarpan</th></tr><tr><td>%10</td><td>%9,1</td><td>1,10</td></tr><tr><td>%20</td><td>%16,7</td><td>1,20</td></tr><tr><td>%25</td><td>%20,0</td><td>1,25</td></tr><tr><td>%30</td><td>%23,1</td><td>1,30</td></tr><tr><td>%40</td><td>%28,6</td><td>1,40</td></tr><tr><td>%50</td><td>%33,3</td><td>1,50</td></tr><tr><td>%60</td><td>%37,5</td><td>1,60</td></tr><tr><td>%75</td><td>%42,9</td><td>1,75</td></tr><tr><td>%100</td><td>%50,0</td><td>2,00</td></tr><tr><td>%150</td><td>%60,0</td><td>2,50</td></tr><tr><td>%200</td><td>%66,7</td><td>3,00</td></tr><tr><td>%300</td><td>%75,0</td><td>4,00</td></tr></table>
+<table><tr><th>Marj</th><th>= Kâr oranı</th><th>Çarpan</th></tr><tr><td>%10</td><td>%11,1</td><td>1,111</td></tr><tr><td>%15</td><td>%17,6</td><td>1,176</td></tr><tr><td>%20</td><td>%25,0</td><td>1,250</td></tr><tr><td>%25</td><td>%33,3</td><td>1,333</td></tr><tr><td>%30</td><td>%42,9</td><td>1,429</td></tr><tr><td>%40</td><td>%66,7</td><td>1,667</td></tr><tr><td>%50</td><td>%100,0</td><td>2,000</td></tr><tr><td>%60</td><td>%150,0</td><td>2,500</td></tr><tr><td>%70</td><td>%233,3</td><td>3,333</td></tr><tr><td>%80</td><td>%400,0</td><td>5,000</td></tr></table>
+</div>
+<div class="app"><strong>Tüm ürün kataloğunuz mu?</strong> Android uygulaması <a href="https://play.google.com/store/apps/details?id=com.play3rs.margincalc&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dkar-marji-tr&amp;hl=tr">Kâr Marjı Hesaplama 2027</a> alış, fiyat, marj ve kâr oranından eksik iki değeri çevrimdışı bulur, KDV dahil fiyatı gösterir, pazaryeri kesintilerini ve indirimin etkisini hesaplar, ürünleri kaydeder ve CSV olarak dışa aktarır. Uygulama reklam gösterir, Pro isteğe bağlıdır.</div>
+<p>Ayrıca bakın: <a href="../../">Maliyetler sonrası başabaş fiyatı (İngilizce)</a> · <a href="../../margin-markup/">English</a> · <a href="../../de/marge-aufschlag/">Deutsch</a> · <a href="../../fr/marge-coefficient/">Français</a> · <a href="../../es/margen-markup/">Español</a> · <a href="../../pt/margem-markup/">Português</a> · <a href="../../it/margine-ricarico/">Italiano</a> · <a href="../../nl/marge-opslag/">Nederlands</a> · <a href="../../pl/marza-narzut/">Polski</a>.</p>
+<p><small>Play3rs'ın ücretsiz aracı. Çerez veya izleme yok, tüm hesaplamalar cihazınızda kalır.</small></p>
+</main>
+<script>
+// Port of lib/logic/margin_math.dart (MarginMath)
+const MM={
+ marginPct:(c,p)=>p===0?0:(p-c)/p*100,
+ markupPct:(c,p)=>c===0?0:(p-c)/c*100,
+ priceFromMargin:(c,m)=>m>=100?null:c/(1-m/100),
+ priceFromMarkup:(c,k)=>c*(1+k/100),
+ marginFromMarkup:k=>k<=-100?0:k/(100+k)*100,
+ markupFromMargin:m=>m>=100?null:m/(100-m)*100,
+ withTax:(n,t)=>n*(1+t/100),
+ withoutTax:(g,t)=>t<=-100?g:g/(1+t/100)};
+const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value)||0;
+const f=(x,d=2)=>(x!==null&&isFinite(x))?x.toFixed(d).replace(".",","):"-";
+function calc(){
+ const c=n("cost"),v=n("val"),t=n("tax"),mode=$("mode").value;let p=null;
+ if(mode==="margin")p=MM.priceFromMargin(c,v);else if(mode==="markup")p=MM.priceFromMarkup(c,v);else if(mode==="coef")p=c*v;else p=v;
+ $("warn").textContent=(p===null)?"%100 ve üzeri marj için sonlu bir fiyat yoktur: marj fiyatın bir parçasıdır ve ona asla ulaşamaz.":(p<c?"Fiyat alış fiyatının altında: her adet zararına satılıyor.":"");
+ if(p===null){["p","pt","g","m","k","c"].forEach(i=>$(i).textContent="-");return;}
+ $("p").textContent=f(p);$("pt").textContent=f(MM.withTax(p,t));$("g").textContent=f(p-c);$("g").className=p<c?"neg":"";
+ $("m").textContent="%"+f(MM.marginPct(c,p),1);$("k").textContent=c?"%"+f(MM.markupPct(c,p),1):"-";$("c").textContent=c?f(p/c,3)+" / "+f(MM.withTax(p,t)/c,3):"-";
+}
+document.querySelectorAll("input,select").forEach(i=>i.addEventListener("input",calc));calc();
+</script>
+</body></html>
